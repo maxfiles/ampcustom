@@ -584,7 +584,7 @@
         "DisplayName": "Server Branch",
         "Category": "Updates",
         "Subcategory": "Steam Downloads:download",
-        "Description": "Sets the server branch to install. Update the server after switching branches. Select 'New Engine / Ferrite' when using the Carbon Ferrite modding framework",
+        "Description": "Sets the server branch to install. Update the server after switching branches. Select 'New Engine / Ferrite' for Carbon Ferrite, or 'New Engine Staging / Ferrite Staging' for Carbon Ferrite Staging",
         "Keywords": "server,branch,depot,public,staging,aux01,aux02,new-engine,ferrite,custom,beta",
         "FieldName": "ServerBranch",
         "InputType": "enum",
@@ -596,6 +596,7 @@
             "aux01": "Aux01",
             "aux02": "Aux02",
             "new-engine": "New Engine / Ferrite",
+            "new-engine-staging": "New Engine Staging / Ferrite Staging",
             "custom": "Custom - Enter Below"
         }
     },
@@ -615,7 +616,7 @@
         "DisplayName": "Modding Framework",
         "Category": "Updates",
         "Subcategory": "Modding Framework:code:3",
-        "Description": "Sets the modding framework to install (if any) when the server is updated. Update the server after switching. 'Carbon Staging' requires the Staging server branch, and 'Carbon Ferrite' requires the New Engine / Ferrite server branch. 'None' removes Carbon but keeps carbon/plugins, carbon/configs and carbon/data",
+        "Description": "Sets the modding framework to install (if any) when the server is updated. Update the server after switching. 'Carbon Staging' requires the Staging server branch, 'Carbon Ferrite' requires the New Engine / Ferrite server branch, and 'Carbon Ferrite Staging' requires the New Engine Staging / Ferrite Staging server branch. 'None' removes Carbon but keeps carbon/plugins, carbon/configs and carbon/data",
         "Keywords": "install,carbon,mod,modloader,modding,framework,production,staging,edge,ferrite",
         "FieldName": "ModdingFramework",
         "InputType": "enum",
@@ -626,7 +627,8 @@
             "Carbon": "Carbon (Production)",
             "CarbonStaging": "Carbon Staging (Rust Staging)",
             "CarbonEdge": "Carbon Edge (Carbon 3.0 Edge)",
-            "CarbonFerrite": "Carbon Ferrite (Carbon 3.0 Edge Ferrite .NET 11 for new-engine)"
+            "CarbonFerrite": "Carbon Ferrite (Carbon 3.0 Edge Ferrite .NET 11 for new-engine)",
+            "CarbonFerriteStaging": "Carbon Ferrite Staging (Rust Staging Ferrite .NET 11 for new-engine-staging)"
         }
     }
 ]
