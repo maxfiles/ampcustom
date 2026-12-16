@@ -40,7 +40,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"cd ./rust/258550 >/dev/null 2>&1 || exit 0; if [ -f RustDedicated.vanilla ]; then mv -f RustDedicated.vanilla RustDedicated; fi; case '{{ModdingFramework}}' in None) rm -rf carbon/managed carbon/native carbon/tools carbon/ferrite carbon.sh libdoorstop.so RustCarbonDedicated preload/Carbon.Ferrite.dll;; CarbonFerrite) if [ -f libdoorstop.so ]; then rm -rf carbon.sh libdoorstop.so carbon/managed carbon/native; fi;; Carbon|CarbonStaging|CarbonEdge) if [ -f RustCarbonDedicated ] || [ -f preload/Carbon.Ferrite.dll ]; then rm -rf RustCarbonDedicated preload/Carbon.Ferrite.dll carbon/ferrite carbon/managed carbon/native; fi;; esac\"",
+        "UpdateSourceArgs": "-c \"cd ./rust/258550 >/dev/null 2>&1 || exit 0; if [ -f RustDedicated.vanilla ]; then mv -f RustDedicated.vanilla RustDedicated; fi; case '{{ModdingFramework}}' in None) rm -rf carbon/managed carbon/native carbon/tools carbon/ferrite carbon.sh libdoorstop.so RustCarbonDedicated preload/Carbon.Ferrite.dll;; CarbonFerrite) if [ -f libdoorstop.so ] || [ -f preload/Carbon.Ferrite.dll ]; then rm -rf carbon.sh libdoorstop.so preload/Carbon.Ferrite.dll carbon/managed carbon/native; fi;; CarbonFerriteStaging) if [ -f libdoorstop.so ] || [ -f RustCarbonDedicated ]; then rm -rf carbon.sh libdoorstop.so RustCarbonDedicated carbon/ferrite carbon/managed carbon/native; fi;; Carbon|CarbonStaging|CarbonEdge) if [ -f RustCarbonDedicated ] || [ -f preload/Carbon.Ferrite.dll ]; then rm -rf RustCarbonDedicated preload/Carbon.Ferrite.dll carbon/ferrite carbon/managed carbon/native; fi;; esac\"",
         "SkipOnFailure": true
     },
     {
@@ -48,7 +48,7 @@
         "UpdateSourcePlatform": "Windows",
         "UpdateSource": "Executable",
         "UpdateSourceData": "powershell.exe",
-        "UpdateSourceArgs": "-NoProfile -Command \"$ErrorActionPreference='SilentlyContinue'; if (-not (Test-Path 'rust/258550')) { exit 0 }; Set-Location 'rust/258550'; if (Test-Path 'RustDedicated.exe.vanilla') { Move-Item 'RustDedicated.exe.vanilla' 'RustDedicated.exe' -Force }; $remove = @(); switch ('{{ModdingFramework}}') { 'None' { $remove = 'carbon/managed','carbon/native','carbon/tools','carbon/ferrite','winhttp.dll','doorstop_config.ini','RustCarbonDedicated.exe','preload/Carbon.Ferrite.dll' } 'CarbonFerrite' { if (Test-Path 'winhttp.dll') { $remove = 'winhttp.dll','doorstop_config.ini','carbon/managed','carbon/native' } } { $_ -in 'Carbon','CarbonStaging','CarbonEdge' } { if ((Test-Path 'RustCarbonDedicated.exe') -or (Test-Path 'preload/Carbon.Ferrite.dll')) { $remove = 'RustCarbonDedicated.exe','preload/Carbon.Ferrite.dll','carbon/ferrite','carbon/managed','carbon/native' } } }; foreach ($item in $remove) { if (Test-Path $item) { Remove-Item $item -Recurse -Force } }; exit 0\"",
+        "UpdateSourceArgs": "-NoProfile -Command \"$ErrorActionPreference='SilentlyContinue'; if (-not (Test-Path 'rust/258550')) { exit 0 }; Set-Location 'rust/258550'; if (Test-Path 'RustDedicated.exe.vanilla') { Move-Item 'RustDedicated.exe.vanilla' 'RustDedicated.exe' -Force }; $remove = @(); switch ('{{ModdingFramework}}') { 'None' { $remove = 'carbon/managed','carbon/native','carbon/tools','carbon/ferrite','winhttp.dll','doorstop_config.ini','RustCarbonDedicated.exe','preload/Carbon.Ferrite.dll' } 'CarbonFerrite' { if ((Test-Path 'winhttp.dll') -or (Test-Path 'preload/Carbon.Ferrite.dll')) { $remove = 'winhttp.dll','doorstop_config.ini','preload/Carbon.Ferrite.dll','carbon/managed','carbon/native' } } 'CarbonFerriteStaging' { if ((Test-Path 'winhttp.dll') -or (Test-Path 'RustCarbonDedicated.exe')) { $remove = 'winhttp.dll','doorstop_config.ini','RustCarbonDedicated.exe','carbon/ferrite','carbon/managed','carbon/native' } } { $_ -in 'Carbon','CarbonStaging','CarbonEdge' } { if ((Test-Path 'RustCarbonDedicated.exe') -or (Test-Path 'preload/Carbon.Ferrite.dll')) { $remove = 'RustCarbonDedicated.exe','preload/Carbon.Ferrite.dll','carbon/ferrite','carbon/managed','carbon/native' } } }; foreach ($item in $remove) { if (Test-Path $item) { Remove-Item $item -Recurse -Force } }; exit 0\"",
         "SkipOnFailure": true
     },
     {
@@ -104,6 +104,17 @@
         "UpdateSourceVersion": "{{ServerBranch}}",
         "UpdateSourceConditionSetting": "ServerBranch",
         "UpdateSourceConditionValue": "new-engine",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Rust Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "SteamCMD",
+        "UpdateSourceData": "258550",
+        "UpdateSourceArgs": "252490",
+        "UpdateSourceVersion": "{{ServerBranch}}",
+        "UpdateSourceConditionSetting": "ServerBranch",
+        "UpdateSourceConditionValue": "new-engine-staging",
         "SkipOnFailure": false
     },
     {
@@ -234,6 +245,36 @@
         "OverwriteExistingFiles": true,
         "UpdateSourceConditionSetting": "ModdingFramework",
         "UpdateSourceConditionValue": "CarbonFerrite",
+        "DeleteAfterExtract": true,
+        "SkipOnFailure": true
+    },
+    {
+        "UpdateStageName": "Carbon Ferrite Staging Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "GithubRelease",
+        "UpdateSourceArgs": "CarbonCommunity/Carbon",
+        "UpdateSourceData": "Carbon.Linux.Debug.Ferrite.tar.gz",
+        "UpdateSourceVersion": "rustbeta_staging_ferrite_build",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": true,
+        "UpdateSourceConditionSetting": "ModdingFramework",
+        "UpdateSourceConditionValue": "CarbonFerriteStaging",
+        "DeleteAfterExtract": true,
+        "SkipOnFailure": true
+    },
+    {
+        "UpdateStageName": "Carbon Ferrite Staging Download",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "GithubRelease",
+        "UpdateSourceArgs": "CarbonCommunity/Carbon",
+        "UpdateSourceData": "Carbon.Windows.Debug.Ferrite.zip",
+        "UpdateSourceVersion": "rustbeta_staging_ferrite_build",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": true,
+        "UpdateSourceConditionSetting": "ModdingFramework",
+        "UpdateSourceConditionValue": "CarbonFerriteStaging",
         "DeleteAfterExtract": true,
         "SkipOnFailure": true
     },
